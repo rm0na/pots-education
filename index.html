@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POTS – Interactive Medical Website</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary: #0b4f6c;
+    --secondary: #1fa2d6;
+    --background: #f4f7fa;
+    --text: #333;
+}
+
+body {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+}
+
+header {
+    background: linear-gradient(rgba(11,79,108,0.9), rgba(11,79,108,0.9)),
+    url("https://images.unsplash.com/photo-1580281658629-6c9f9d9b4b27");
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 90px 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-family: 'Merriweather', serif;
+    font-size: 3rem;
+}
+
+nav {
+    background-color: white;
+    border-bottom: 1px solid #ddd;
+    padding: 15px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav a {
+    color: var(--primary);
+    text-decoration: none;
+    margin: 0 12px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+main {
+    max-width: 1150px;
+    margin: auto;
+    padding: 60px 20px;
+}
+
+section {
+    display: none; /* Alle Sections standardmäßig verstecken */
+}
+
+section.active {
+    display: block; /* Nur aktive Section anzeigen */
+}
+
+h2 {
+    font-family: 'Merriweather', serif;
+    font-size: 2.3rem;
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    margin-top: 20px;
+}
+
+.faq-item {
+    margin-bottom: 15px;
+    cursor: pointer;
+}
+
+.faq-answer {
+    display: none;
+    padding-left: 15px;
+    margin-top: 5px;
+    border-left: 3px solid var(--secondary);
+}
+
+button {
+    background-color: var(--secondary);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin-top: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0a6b91;
+}
+
+footer {
+    background-color: var(--primary);
+    color: white;
+    text-align: center;
+    padding: 30px;
+    font-size: 0.9rem;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Postural Orthostatic Tachycardia Syndrome (POTS)</h1>
+<p>Interactive educational platform for patients and healthcare professionals</p>
+</header>
+
+<nav aria-label="Main Navigation">
+<a onclick="showSection('overview')">Overview</a>
+<a onclick="showSection('symptoms')">Symptoms</a>
+<a onclick="showSection('diagnosis')">Diagnosis</a>
+<a onclick="showSection('treatment')">Treatment</a>
+<a onclick="showSection('faq')">FAQ</a>
+<a onclick="showSection('myths')">Myths</a>
+<a onclick="showSection('lifestyle')">Lifestyle</a>
+<a onclick="showSection('sources')">Sources</a>
+</nav>
+
+<main>
+<!-- Overview -->
+<section id="overview" class="active">
+<h2>Overview</h2>
+<div class="card">
+<p>
+Postural Orthostatic Tachycardia Syndrome (POTS) is a chronic disorder of the autonomic nervous system characterized by excessive heart rate increase upon standing. It affects multiple systems and can significantly impact quality of life.
+</p>
+<p>Understanding POTS is key to proper management and improved patient outcomes.</p>
+</div>
+</section>
+
+<!-- Symptoms -->
+<section id="symptoms">
+<h2>Symptoms</h2>
+<div class="card">
+<ul>
+<li>Rapid heart rate upon standing</li>
+<li>Dizziness or lightheadedness</li>
+<li>Fatigue and brain fog</li>
+<li>Palpitations or chest discomfort</li>
+<li>Exercise intolerance</li>
+<li>Temperature dysregulation</li>
+<li>Gastrointestinal issues</li>
+</ul>
+</div>
+</section>
+
+<!-- Diagnosis -->
+<section id="diagnosis">
+<h2>Diagnosis</h2>
+<div class="card">
+<p>Diagnosis is based on clinical criteria, medical history, and autonomic testing.</p>
+<ul>
+<li>Heart rate increase ≥30 bpm within 10 min of standing (≥40 bpm in adolescents)</li>
+<li>No significant orthostatic hypotension</li>
+<li>Symptoms present for at least 6 months</li>
+<li>Tilt table test, active stand test, and blood tests for differential diagnosis</li>
+</ul>
+</div>
+</section>
+
+<!-- Treatment -->
+<section id="treatment">
+<h2>Treatment and Management</h2>
+<div class="card">
+<h3>Lifestyle Strategies</h3>
+<ul>
+<li>Increase fluids and salt intake (medical supervision)</li>
+<li>Compression garments</li>
+<li>Gradual exercise program</li>
+<li>Postural training and pacing activities</li>
+</ul>
+
+<h3>Medications</h3>
+<p>
+Depending on individual presentation, options may include beta-blockers, fludrocortisone, midodrine, or others as determined by a physician.
+</p>
+</div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+<h2>Frequently Asked Questions</h2>
+<div class="card">
+<div class="faq-item" onclick="toggleAnswer(this)">
+<strong>Is POTS life-threatening?</strong>
+<div class="faq-answer">POTS is generally not life-threatening but can severely affect quality of life.</div>
+</div>
+
+<div class="faq-item" onclick="toggleAnswer(this)">
+<strong>Can POTS improve over time?</strong>
+<div class="faq-answer">Many patients experience partial or full improvement, especially with early diagnosis and treatment.</div>
+</div>
+
+<div class="faq-item" onclick="toggleAnswer(this)">
+<strong>Is POTS caused by anxiety?</strong>
+<div class="faq-answer">No, POTS is a physiological autonomic disorder, although anxiety can coexist.</div>
+</div>
+
+<div class="faq-item" onclick="toggleAnswer(this)">
+<strong>Who is affected by POTS?</strong>
+<div class="faq-answer">POTS can affect any age or gender, but it is most common in young women.</div>
+</div>
+</div>
+</section>
+
+<!-- Myths -->
+<section id="myths">
+<h2>Myths vs Facts</h2>
+<div class="card">
+<p><strong>Myth:</strong> POTS is purely psychological.<br><strong>Fact:</strong> POTS is a neurological disorder of the autonomic nervous system.</p>
+<p><strong>Myth:</strong> POTS only affects young women.<br><strong>Fact:</strong> While more common in young women, it affects males and all age groups as well.</p>
+</div>
+</section>
+
+<!-- Lifestyle -->
+<section id="lifestyle">
+<h2>Lifestyle and Self-Care</h2>
+<div class="card">
+<ul>
+<li>Stay well-hydrated and increase dietary salt if recommended</li>
+<li>Use compression stockings to improve circulation</li>
+<li>Break tasks into manageable steps and pace yourself</li>
+<li>Incorporate gentle exercises like recumbent biking or swimming</li>
+<li>Monitor symptoms and maintain a symptom diary</li>
+</ul>
+</div>
+</section>
+
+<!-- Sources -->
+<section id="sources">
+<h2>Scientific Sources</h2>
+<div class="card">
+<ul>
+<li>Raj, S.R. (2013). Postural tachycardia syndrome. <em>Circulation</em>, 127(23), 2336–2342.</li>
+<li>Freeman, R. et al. (2011). Consensus statement on the definition of orthostatic intolerance. <em>Autonomic Neuroscience</em>, 161(1–2), 46–48.</li>
+<li>Johns Hopkins Medicine – POTS Overview</li>
+<li>NIH – Dysautonomia Information Page</li>
+</ul>
+</div>
+</section>
+
+<section>
+<div class="card" style="background-color:#fff3cd;border-left:6px solid #ffc107;">
+<strong>Disclaimer:</strong> This website is for educational purposes only and does not replace medical advice. Always consult a healthcare professional.
+</div>
+</section>
+
+</main>
+
+<footer>
+<p>© 2025 Medical Education Platform | Evidence-Based Health Information</p>
+</footer>
+
+<script>
+// SPA navigation
+function showSection(id) {
+    document.querySelectorAll('main section').forEach(sec => sec.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+// FAQ toggle
+function toggleAnswer(element) {
+    const answer = element.querySelector('.faq-answer');
+    answer.style.display = (answer.style.display === 'block') ? 'none' : 'block';
+}
+</script>
+
+</body>
+</html>
